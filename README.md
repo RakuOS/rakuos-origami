@@ -1,3 +1,19 @@
-# rakuos-kde
+# rakuos-origami
 
-This repo holds and builds the kde RakuOS Atomic cloud native images
+This repo holds and builds the Origami RakuOS Atomic cloud native images: the
+Origami desktop (compositor, shell, Qt style, settings app, portal and its own
+login screen on greetd) with the KDE apps Origami ships until it has apps of its
+own (Ark, Konsole, Kate, Dolphin, Okular, Koko and the Plasma System Monitor).
+
+The package list is the one `rakuos setup-origami` installs on an existing
+RakuOS system (rakuos-core's `data/scripts/setup-origami`); keep
+`build_files/build.sh` in step with it.
+
+- `build_files/build.sh` installs the packages and points greetd at the Origami
+  login screen (`system_files/etc/greetd/config.toml`).
+- It uses the Qt versions of RakuOS System, the Software Center and the Welcome
+  app and the `rakuos-release-origami` identity (needs rakuos-release with the
+  `origami` subpackages).
+- The images are built FROM the matching `rakuos-base` image (v2, v3, v4 and
+  the NVIDIA flavors) by the one Containerfile; CI picks the flavor with build
+  args. GitLab is the source of truth; GitHub Actions builds the same images.

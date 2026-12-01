@@ -1,9 +1,9 @@
 # ============================================================
-# RakuOS KDE Image — GitHub Actions
+# RakuOS Origami Image — GitHub Actions
 # ============================================================
-# GitLab (gitlab.com/rakuos/images/rakuos-kde) is the source of truth and
+# GitLab (gitlab.com/rakuos/images/rakuos-origami) is the source of truth and
 # push-mirrors every branch here. Builds start by hand (Actions › "Build
-# kde images" › Run workflow, pick the branch in "Use workflow from") or
+# origami images" › Run workflow, pick the branch in "Use workflow from") or
 # from the upstream image's workflow. Pushes from the mirror never start a
 # build.
 #
@@ -23,11 +23,8 @@
 #   COSIGN_PASSWORD             optional: password of cosign.key (the
 #                               GitLab pipeline has none set either)
 #   WEBSITE_CI_API_TOKEN, WEBSITE_HOST       rakuos.org image-update notice
-#   DISPATCH_TOKEN              GitHub token allowed to start workflows in
-#                               the image repos (gamescope)
-#   TRIGGER_TOKEN_GAMESCOPE     GitLab trigger token (downstream: gitlab)
 
-name: Build kde images
+name: Build origami images
 
 on:
   workflow_dispatch:
@@ -36,18 +33,13 @@ on:
         description: "Fedora version label override (empty = the branch's default)"
         required: false
         default: ""
-      downstream:
-        description: "Start the gamescope build(s) afterwards"
-        type: choice
-        options: [github, gitlab, none]
-        default: github
 
 concurrency:
   group: build-${{ github.ref_name }}
   cancel-in-progress: false
 
 env:
-  SOURCE_URL: "https://gitlab.com/rakuos/images/rakuos-kde"
+  SOURCE_URL: "https://gitlab.com/rakuos/images/rakuos-origami"
 
 jobs:
   build:
@@ -58,15 +50,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "kde", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-kde", base_repo: "quay.io/rakuos/rakuos-base", extra: "", desc: "" }
-          - { name: "kde-v4", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-kde-v4", base_repo: "quay.io/rakuos/rakuos-base-v4", extra: "", desc: "" }
-          - { name: "kde-v3", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-kde-v3", base_repo: "quay.io/rakuos/rakuos-base-v3", extra: "", desc: "" }
-          - { name: "kde-nvidia", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-kde-nvidia", base_repo: "quay.io/rakuos/rakuos-base-nvidia", extra: "RAKUOS_GPU=nvidia", desc: " (NVIDIA)" }
-          - { name: "kde-nvidia-v4", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-kde-nvidia-v4", base_repo: "quay.io/rakuos/rakuos-base-nvidia-v4", extra: "RAKUOS_GPU=nvidia", desc: " (NVIDIA)" }
-          - { name: "kde-nvidia-v3", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-kde-nvidia-v3", base_repo: "quay.io/rakuos/rakuos-base-nvidia-v3", extra: "RAKUOS_GPU=nvidia", desc: " (NVIDIA)" }
-          - { name: "kde-nvidia-legacy", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-kde-nvidia-legacy", base_repo: "quay.io/rakuos/rakuos-base-nvidia-legacy", extra: "RAKUOS_GPU=nvidia", desc: " (NVIDIA legacy, 580xx)" }
-          - { name: "kde-nvidia-legacy-v4", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-kde-nvidia-legacy-v4", base_repo: "quay.io/rakuos/rakuos-base-nvidia-legacy-v4", extra: "RAKUOS_GPU=nvidia", desc: " (NVIDIA legacy, 580xx)" }
-          - { name: "kde-nvidia-legacy-v3", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-kde-nvidia-legacy-v3", base_repo: "quay.io/rakuos/rakuos-base-nvidia-legacy-v3", extra: "RAKUOS_GPU=nvidia", desc: " (NVIDIA legacy, 580xx)" }
+          - { name: "origami", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-origami", base_repo: "quay.io/rakuos/rakuos-base", extra: "", desc: "" }
+          - { name: "origami-v4", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-origami-v4", base_repo: "quay.io/rakuos/rakuos-base-v4", extra: "", desc: "" }
+          - { name: "origami-v3", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-origami-v3", base_repo: "quay.io/rakuos/rakuos-base-v3", extra: "", desc: "" }
+          - { name: "origami-nvidia", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-origami-nvidia", base_repo: "quay.io/rakuos/rakuos-base-nvidia", extra: "RAKUOS_GPU=nvidia", desc: " (NVIDIA)" }
+          - { name: "origami-nvidia-v4", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-origami-nvidia-v4", base_repo: "quay.io/rakuos/rakuos-base-nvidia-v4", extra: "RAKUOS_GPU=nvidia", desc: " (NVIDIA)" }
+          - { name: "origami-nvidia-v3", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-origami-nvidia-v3", base_repo: "quay.io/rakuos/rakuos-base-nvidia-v3", extra: "RAKUOS_GPU=nvidia", desc: " (NVIDIA)" }
+          - { name: "origami-nvidia-legacy", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-origami-nvidia-legacy", base_repo: "quay.io/rakuos/rakuos-base-nvidia-legacy", extra: "RAKUOS_GPU=nvidia", desc: " (NVIDIA legacy, 580xx)" }
+          - { name: "origami-nvidia-legacy-v4", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-origami-nvidia-legacy-v4", base_repo: "quay.io/rakuos/rakuos-base-nvidia-legacy-v4", extra: "RAKUOS_GPU=nvidia", desc: " (NVIDIA legacy, 580xx)" }
+          - { name: "origami-nvidia-legacy-v3", containerfile: "Containerfile", repo: "quay.io/rakuos/rakuos-origami-nvidia-legacy-v3", base_repo: "quay.io/rakuos/rakuos-base-nvidia-legacy-v3", extra: "RAKUOS_GPU=nvidia", desc: " (NVIDIA legacy, 580xx)" }
     steps:
       - uses: actions/checkout@v6
 
@@ -120,40 +112,7 @@ jobs:
             staging)  CHANNEL="staging"; PRIMARY_TAG_NAME="staging" ;;
             rakuosel) CHANNEL="main";    PRIMARY_TAG_NAME="rakuosel" ;;
           esac
-          PAYLOAD="{\"channel\": \"${CHANNEL}\", \"name\": \"rakuos-kde\", \"version\": \"${PRIMARY_TAG_NAME}.${DATE_TAG}\"}"
+          PAYLOAD="{\"channel\": \"${CHANNEL}\", \"name\": \"rakuos-origami\", \"version\": \"${PRIMARY_TAG_NAME}.${DATE_TAG}\"}"
           curl -sS -f -X POST -H "Authorization: Bearer ${WEBSITE_CI_API_TOKEN}" \
             -H "Content-Type: application/json" -d "${PAYLOAD}" \
             "http://${WEBSITE_HOST}:8080/api/image-update"
-
-  trigger-downstream:
-    name: start downstream image builds
-    needs: [build]
-    if: ${{ success() && inputs.downstream != 'none' }}
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Start GitHub workflows
-        if: ${{ inputs.downstream == 'github' }}
-        env:
-          GH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
-          BRANCH: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          for repo in rakuos-gamescope; do
-            echo "Starting rakuos/${repo} build.yml on ${BRANCH}"
-            gh workflow run build.yml -R "rakuos/${repo}" --ref "${BRANCH}"
-          done
-
-      - name: Trigger GitLab pipelines
-        if: ${{ inputs.downstream == 'gitlab' }}
-        env:
-          BRANCH: ${{ github.ref_name }}
-          TRIGGER_TOKEN_GAMESCOPE: ${{ secrets.TRIGGER_TOKEN_GAMESCOPE }}
-        run: |
-          set -euo pipefail
-          trigger_pipeline() {
-            echo "Triggering GitLab project ${2} (${3}) ref=${BRANCH}"
-            curl -sS --fail-with-body -X POST \
-              --form "token=${1}" --form "ref=${BRANCH}" \
-              "https://gitlab.com/api/v4/projects/${2}/trigger/pipeline" >/dev/null
-          }
-          trigger_pipeline "${TRIGGER_TOKEN_GAMESCOPE}" 85351294 gamescope

@@ -22,8 +22,8 @@
 set -euo pipefail
 
 # ── This image ───────────────────────────────────────────────
-IMAGE_DESC="RakuOS KDE"
-IMAGE_KEYWORDS="bootc,fedora,atomic,kde,plasma"
+IMAGE_DESC="RakuOS Origami"
+IMAGE_KEYWORDS="bootc,fedora,atomic,origami,wayland"
 # org.rakuos.fedora.version label per branch (as in .gitlab-ci.yml).
 FEDORA_MAIN="45"
 FEDORA_STAGING="45"

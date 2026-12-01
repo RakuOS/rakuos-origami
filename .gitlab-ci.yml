@@ -1,5 +1,5 @@
 # ============================================================
-# RakuOS kde Image — GitLab CI/CD Pipeline
+# RakuOS Origami Image — GitLab CI/CD Pipeline
 # ============================================================
 
 workflow:
@@ -14,20 +14,20 @@ workflow:
     - when: never
 
 variables:
-  IMAGE_REGISTRY: "registry.gitlab.com/rakuos/images/rakuos-kde"
-  IMAGE_REGISTRY_NVIDIA: "registry.gitlab.com/rakuos/images/rakuos-kde/nvidia"
-  IMAGE_REGISTRY_QUAY: "quay.io/rakuos/rakuos-kde"
-  IMAGE_REGISTRY_QUAY_NVIDIA: "quay.io/rakuos/rakuos-kde-nvidia"
-  IMAGE_REGISTRY_QUAY_V4: "quay.io/rakuos/rakuos-kde-v4"
-  IMAGE_REGISTRY_QUAY_NVIDIA_V4: "quay.io/rakuos/rakuos-kde-nvidia-v4"
-  IMAGE_REGISTRY_QUAY_V3: "quay.io/rakuos/rakuos-kde-v3"
-  IMAGE_REGISTRY_QUAY_NVIDIA_V3: "quay.io/rakuos/rakuos-kde-nvidia-v3"
+  IMAGE_REGISTRY: "registry.gitlab.com/rakuos/images/rakuos-origami"
+  IMAGE_REGISTRY_NVIDIA: "registry.gitlab.com/rakuos/images/rakuos-origami/nvidia"
+  IMAGE_REGISTRY_QUAY: "quay.io/rakuos/rakuos-origami"
+  IMAGE_REGISTRY_QUAY_NVIDIA: "quay.io/rakuos/rakuos-origami-nvidia"
+  IMAGE_REGISTRY_QUAY_V4: "quay.io/rakuos/rakuos-origami-v4"
+  IMAGE_REGISTRY_QUAY_NVIDIA_V4: "quay.io/rakuos/rakuos-origami-nvidia-v4"
+  IMAGE_REGISTRY_QUAY_V3: "quay.io/rakuos/rakuos-origami-v3"
+  IMAGE_REGISTRY_QUAY_NVIDIA_V3: "quay.io/rakuos/rakuos-origami-nvidia-v3"
   # Legacy NVIDIA (580xx driver: Maxwell, Pascal, Volta) images, built from
   # the rakuos-base-nvidia-legacy images with the same Containerfile.
-  IMAGE_REGISTRY_NVIDIA_LEGACY: "registry.gitlab.com/rakuos/images/rakuos-kde/nvidia-legacy"
-  IMAGE_REGISTRY_QUAY_NVIDIA_LEGACY: "quay.io/rakuos/rakuos-kde-nvidia-legacy"
-  IMAGE_REGISTRY_QUAY_NVIDIA_LEGACY_V4: "quay.io/rakuos/rakuos-kde-nvidia-legacy-v4"
-  IMAGE_REGISTRY_QUAY_NVIDIA_LEGACY_V3: "quay.io/rakuos/rakuos-kde-nvidia-legacy-v3"
+  IMAGE_REGISTRY_NVIDIA_LEGACY: "registry.gitlab.com/rakuos/images/rakuos-origami/nvidia-legacy"
+  IMAGE_REGISTRY_QUAY_NVIDIA_LEGACY: "quay.io/rakuos/rakuos-origami-nvidia-legacy"
+  IMAGE_REGISTRY_QUAY_NVIDIA_LEGACY_V4: "quay.io/rakuos/rakuos-origami-nvidia-legacy-v4"
+  IMAGE_REGISTRY_QUAY_NVIDIA_LEGACY_V3: "quay.io/rakuos/rakuos-origami-nvidia-legacy-v3"
   BASE_IMAGE_REPO_V4: "quay.io/rakuos/rakuos-base-v4"
   BASE_IMAGE_REPO_NVIDIA_V4: "quay.io/rakuos/rakuos-base-nvidia-v4"
   BASE_IMAGE_REPO_V3: "quay.io/rakuos/rakuos-base-v3"
@@ -36,8 +36,8 @@ variables:
   BASE_IMAGE_REPO_NVIDIA_LEGACY_V4: "quay.io/rakuos/rakuos-base-nvidia-legacy-v4"
   BASE_IMAGE_REPO_NVIDIA_LEGACY_V3: "quay.io/rakuos/rakuos-base-nvidia-legacy-v3"
   DEFAULT_TAG: "latest"
-  IMAGE_DESC: "RakuOS KDE"
-  IMAGE_KEYWORDS: "bootc,fedora,atomic,kde,plasma"
+  IMAGE_DESC: "RakuOS Origami"
+  IMAGE_KEYWORDS: "bootc,fedora,atomic,origami,wayland"
 
 stages:
   - build
@@ -2219,48 +2219,6 @@ cleanup-temp-tags:
     - if: '$CI_COMMIT_BRANCH == "rakuosel"'
       when: always
 
-trigger-downstream:
-  stage: dispatch
-  image: curlimages/curl:latest
-  tags:
-    - saas-linux-medium-amd64
-  needs:
-    - job: sign-image-standard
-      artifacts: false
-    - job: sign-image-nvidia
-      artifacts: false
-    - job: sign-image-standard-v4
-      artifacts: false
-    - job: sign-image-nvidia-v4
-      artifacts: false
-    - job: sign-image-standard-v3
-      artifacts: false
-    - job: sign-image-nvidia-v3
-      artifacts: false
-  script:
-    - |
-      trigger_pipeline() {
-        token="$1"
-        project_id="$2"
-
-        echo "Triggering project_id=${project_id} ref=${CI_COMMIT_BRANCH}"
-
-        curl --fail-with-body -X POST \
-          --form "token=${token}" \
-          --form "ref=${CI_COMMIT_BRANCH}" \
-          "https://gitlab.com/api/v4/projects/${project_id}/trigger/pipeline"
-      }
-
-      # gamescope is built FROM the kde image, so it's triggered here
-      # (once kde itself has finished building/signing) rather than from
-      # rakuos-base's dispatch stage.
-      trigger_pipeline "${TRIGGER_TOKEN_GAMESCOPE}" "${PROJECT_ID_GAMESCOPE}"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-    - if: '$CI_COMMIT_BRANCH == "staging"'
-    - if: '$CI_COMMIT_BRANCH == "rawhide"'
-    - if: '$CI_COMMIT_BRANCH == "rakuosel"'
-
 notify-discord:
   stage: dispatch
   image: curlimages/curl:latest
@@ -2301,7 +2259,7 @@ notify-discord:
         *) echo "No Discord channel configured for branch '${CI_COMMIT_BRANCH}', skipping."; exit 0 ;;
       esac
 
-      PAYLOAD="{\"channel\": \"${CHANNEL}\", \"name\": \"rakuos-kde\", \"version\": \"${PRIMARY_TAG_NAME}.${DATE_TAG}\"}"
+      PAYLOAD="{\"channel\": \"${CHANNEL}\", \"name\": \"rakuos-origami\", \"version\": \"${PRIMARY_TAG_NAME}.${DATE_TAG}\"}"
       curl -sS -f -X POST -H "Authorization: Bearer ${WEBSITE_CI_API_TOKEN}" -H "Content-Type: application/json" -d "${PAYLOAD}" "http://${WEBSITE_HOST}:8080/api/image-update"
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'

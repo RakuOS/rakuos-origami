@@ -53,7 +53,7 @@ COPY system_files /
 # live mount the build engine itself still has open.
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=bind,source=system_files,target=/run/rakuos-system-files,ro \
-    /ctx/assign-components.sh files rakuos-kde-files /run/rakuos-system-files; \
+    /ctx/assign-components.sh files rakuos-origami-files /run/rakuos-system-files; \
     # Not /run/src: CI binds the build directory (the checkout, Containerfile
     # included) there for every RUN (-v $(pwd):/run/src), and deleting it
     # emptied the checkout before the final build step could read it.
