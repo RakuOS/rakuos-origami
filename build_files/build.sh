@@ -75,6 +75,23 @@ rum install -y --no-recommends \
   plasma-systemmonitor \
   ffmpegthumbnailer
 
+# What those apps need but only recommend (so --no-recommends skips them):
+# - kf6-qqc2-desktop-style: the org.kde.desktop Qt Quick style that Kirigami
+#   apps use on Origami (origami-settings points KDE apps at it); without it
+#   Koko fails with 'module "org.kde.desktop" is not installed'.
+# - kio-extras: Dolphin's thumbnailers (images and more) and KIO workers
+#   (smb, sftp, ...); kdegraphics-thumbnailers: PDF, PostScript and RAW
+#   previews; ffmpegthumbs: video previews.
+# - kf6-kimageformats, qt6-qtimageformats: AVIF, HEIF, JXL, WebP, TIFF, PSD
+#   and more for Koko, Dolphin's previews and every Qt app.
+rum install -y --no-recommends \
+  kf6-qqc2-desktop-style \
+  kio-extras \
+  kdegraphics-thumbnailers \
+  ffmpegthumbs \
+  kf6-kimageformats \
+  qt6-qtimageformats
+
 ## Checks: an image without its desktop is broken, fail the build instead
 [ -x /usr/bin/origami-session ] || { echo "ERROR: origami-session is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-compositor ] || { echo "ERROR: origami-compositor is not in /usr/bin"; exit 1; }

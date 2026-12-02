@@ -136,6 +136,12 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   kate
   konsole
   plasma-systemmonitor
+  kf6-qqc2-desktop-style
+  kio-extras
+  kdegraphics-thumbnailers
+  ffmpegthumbs
+  kf6-kimageformats
+  qt6-qtimageformats
 EOF
 rum remove -y 'selinux-policy*' 'policycoreutils-gui'
 rum install -y libselinux
