@@ -72,7 +72,8 @@ rum install -y --no-recommends \
   dolphin \
   okular \
   koko \
-  plasma-systemmonitor
+  plasma-systemmonitor \
+  ffmpegthumbnailer
 
 ## Checks: an image without its desktop is broken, fail the build instead
 [ -x /usr/bin/origami-session ] || { echo "ERROR: origami-session is not in /usr/bin"; exit 1; }
