@@ -1,29 +1,36 @@
 #!/bin/bash
 
 set -ouex pipefail
-FEDORA_VERSION=$(rpm -E %fedora)
+
+# The Origami desktop image: Origami (its compositor, shell, Qt style,
+# settings app and portal, and its own login screen on greetd) and the KDE
+# apps Origami ships until it has apps of its own. The package list is the one
+# `rakuos setup-origami` installs on an existing RakuOS system (rakuos-core's
+# data/scripts/setup-origami); keep the two in step.
 
 # On the staging branch (RAKUOS_STAGING=1, set via --build-arg from CI)
 # install the staging os-release identity instead of the stable one, so
-# staging images identify themselves as "RakuOS KDE Staging".
-RAKUOS_RELEASE_PKG="rakuos-release-kde"
+# staging images identify themselves as "RakuOS Origami Staging".
+RAKUOS_RELEASE_PKG="rakuos-release-origami"
 if [ "${RAKUOS_STAGING:-0}" = "1" ]; then
-    RAKUOS_RELEASE_PKG="rakuos-release-kde-staging"
+    RAKUOS_RELEASE_PKG="rakuos-release-origami-staging"
 fi
 
 # Same for RakuOS System: staging images install its -staging build (from
-# rakuos-system's staging branch), which provides the stable name.
-RAKUOS_SYSTEM_PKG="rakuos-system-kirigami"
+# rakuos-system's staging branch), which provides the stable name. Origami is
+# not Plasma, so the Qt versions of RakuOS System, the Software Center and the
+# Welcome app are used (the Kirigami ones are for Plasma).
+RAKUOS_SYSTEM_PKG="rakuos-system-qt"
 if [ "${RAKUOS_STAGING:-0}" = "1" ]; then
-    RAKUOS_SYSTEM_PKG="rakuos-system-staging-kirigami"
+    RAKUOS_SYSTEM_PKG="rakuos-system-staging-qt"
 fi
 
 # And for the Software Center and the Welcome app.
-RAKUOS_SOFTWARE_PKG="rakuos-software-kirigami"
-RAKUOS_WELCOME_PKG="rakuos-welcome-kirigami"
+RAKUOS_SOFTWARE_PKG="rakuos-software-qt"
+RAKUOS_WELCOME_PKG="rakuos-welcome-qt"
 if [ "${RAKUOS_STAGING:-0}" = "1" ]; then
-    RAKUOS_SOFTWARE_PKG="rakuos-software-staging-kirigami"
-    RAKUOS_WELCOME_PKG="rakuos-welcome-staging-kirigami"
+    RAKUOS_SOFTWARE_PKG="rakuos-software-staging-qt"
+    RAKUOS_WELCOME_PKG="rakuos-welcome-staging-qt"
 fi
 
 # Terra ships disabled by default (third-party repos are opt-in), so enable
@@ -35,86 +42,52 @@ rum config-manager --default --set-enabled terra
 rum config-manager --default --set-enabled $(cat /usr/share/rakuos/rpmfusion-default-repos)
 
 ## Install packages
-# oo7 (from the base image) is the Secret Service. KWallet itself stays
-# (Plasma needs kf6-kwallet): kwalletd6 forwards KWallet API calls to the
-# Secret Service, so KDE apps' secrets land in oo7. Without pam-kwallet,
-# KDE's own provider (ksecretd) isn't started at login and can't take the
-# org.freedesktop.secrets name from oo7.
-rum install -y --exclude=pam-kwallet --exclude=kwalletmanager5 --skip-broken --skip-unavailable akonadi-server \
-  akonadi-server-mysql \
-  ark \
-  bluedevil \
-  bluez \
-  bluez-obexd \
-  bluez-cups \
-  breeze-gtk \
-  breeze-icon-theme \
-  dolphin \
-  flatpak-kcm \
-  fprintd-pam \
-  koko \
-  icoutils \
-  kaccounts-integration-qt6 \
-  kaccounts-providers \
-  kate \
-  kcalc \
-  kcm_systemd \
-  kde-gtk-config \
-  kde-partitionmanager \
-  kdegraphics-thumbnailers \
-  kdialog \
-  kdotool \
-  kf6-kimageformats \
-  kinfocenter \
-  kio-admin \
-  kio-gdrive \
-  kmenuedit \
-  konsole \
-  kscreen \
-  ksshaskpass \
-  kwin \
-  libappindicator-gtk3 \
-  okular \
-  plasma-browser-integration \
-  plasma-desktop \
-  plasma-foreground-booster-dmemcg \
-  plasma-login-manager \
-  plasma-nm \
-  plasma-pa \
-  plasma-systemmonitor \
-  plasma-workspace \
-  plasma-workspace-wayland \
-  qt6-qtimageformats \
+# Origami: origami-session pulls in origami-compositor, the portals and the
+# session files; origami-shell is the shell (Quickshell runs it); origami-qt and
+# origami-qt5 give Qt 6 and Qt 5 apps their look; origami-settings is the
+# settings app; xdg-desktop-portal-origami does screen casting and screenshots;
+# origami-greeter is the login screen, a greetd greeter.
+rum install -y \
+  origami-session \
+  origami-compositor \
+  origami-shell \
+  origami-qt \
+  origami-qt5 \
+  origami-settings \
+  xdg-desktop-portal-origami \
+  origami-greeter \
+  greetd \
   ${RAKUOS_RELEASE_PKG} \
   ${RAKUOS_SOFTWARE_PKG} \
   ${RAKUOS_SYSTEM_PKG} \
-  ${RAKUOS_WELCOME_PKG} \
-  samba-usershares \
-  signon-kwallet-extension \
-  spectacle \
-  system-config-printer \
-  systemd-oomd-defaults \
-  udisks2
+  ${RAKUOS_WELCOME_PKG}
 
-## Remove packages
-rum remove -y plasma-discover \
-  plasma-discover-offline-updates \
-  plasma-discover-packagekit \
-  plasma-welcome \
-  plasma-welcome-fedora
+# The KDE apps Origami ships until it has apps of its own (archives, terminal,
+# editor, files, documents, images and the system monitor). Without weak
+# dependencies, which would pull in more of Plasma; the same as setup-origami.
+rum install -y --no-recommends \
+  ark \
+  konsole \
+  kate \
+  dolphin \
+  okular \
+  koko \
+  plasma-systemmonitor
 
-## Remove Fedora Look and Feel
-rm -rf /usr/share/plasma/look-and-feel/org.fedoraproject.fedora.desktop
-rm -rf /usr/share/plasma/look-and-feel/org.fedoraproject.fedoradark.desktop
-rm -rf /usr/share/plasma/look-and-feel/org.fedoraproject.fedoralight.desktop
+## Checks: an image without its desktop is broken, fail the build instead
+[ -x /usr/bin/origami-session ] || { echo "ERROR: origami-session is not in /usr/bin"; exit 1; }
+[ -x /usr/bin/origami-compositor ] || { echo "ERROR: origami-compositor is not in /usr/bin"; exit 1; }
+[ -f /usr/share/wayland-sessions/origami.desktop ] || { echo "ERROR: the Origami session file is missing (/usr/share/wayland-sessions/origami.desktop)"; exit 1; }
+[ -x /usr/bin/origami-greeter-session ] || { echo "ERROR: origami-greeter-session is not in /usr/bin"; exit 1; }
+[ -f /usr/share/origami-greeter/greetd.toml ] || { echo "ERROR: /usr/share/origami-greeter/greetd.toml is missing"; exit 1; }
 
-## Remove Fedora Wallpapers
-rm /usr/share/wallpapers/Fedora
-rm -rf /usr/share/wallpapers/F${FEDORA_VERSION}
-
-#KDE customizations
-rm /usr/share/applications/org.kde.foreground-booster.desktop
-sed -i '$r /usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/rakuos-pins.js' /usr/share/plasma/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js
+## Login screen
+# The greeter package leaves greetd's configuration alone (a user may have a
+# display manager of their own), so the image points greetd at the greeter:
+# the file the package ships for that, as /etc/greetd/config.toml. (The same
+# file is also in system_files; this makes sure it is the package's own.)
+install -Dm644 /usr/share/origami-greeter/greetd.toml /etc/greetd/config.toml
 
 ## Enable Services
-systemctl enable plasmalogin.service
+systemctl enable greetd.service
+systemctl set-default graphical.target

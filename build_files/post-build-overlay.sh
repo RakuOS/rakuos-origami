@@ -112,60 +112,30 @@ sed -i -e '$a\' "$PACKAGES_LIST"
 echo "[rakuos] stale overlay state cleared — prebake will write fresh first-boot state."
 echo "[rakuos] Post-build seed complete."
 
-echo "Appending KDE protected packages to protected-packages.txt..."
+echo "Appending Origami protected packages to protected-packages.txt..."
 cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
 
-# KDE DE packages (from rakuos-kde/build_files/build.sh)
-  plasma-desktop
-  plasma-workspace
-  plasma-workspace-wayland
-  plasma-browser-integration
-  akonadi-server
-  akonadi-server-mysql
-  kscreen
-  plasma-login-manager
-  kio-admin
-  fprintd-pam
-  flatpak-kcm
-  kio-gdrive
-  kaccounts-integration-qt6
-  kaccounts-providers
-  kwin
-  kmenuedit
-  kinfocenter
-  plasma-nm
-  plasma-pa
-  kdegraphics-thumbnailers
-  breeze-icon-theme
-  breeze-gtk
-  bluedevil
-  bluez
-  bluez-obexd
-  bluez-cups
-  kde-gtk-config
-  kcm_systemd
-  signon-kwallet-extension
-  systemd-oomd-defaults
-  samba-usershares
-  libappindicator-gtk3
-  plasma-foreground-booster-dmemcg
+# Origami DE packages (from rakuos-origami/build_files/build.sh)
+  origami-session
+  origami-compositor
+  origami-shell
+  origami-qt
+  origami-qt5
+  origami-settings
+  xdg-desktop-portal-origami
+  origami-greeter
+  greetd
+  quickshell
   rakuos-welcome-qt
+  rakuos-software-qt
+  rakuos-release-origami
   ark
   dolphin
   koko
   okular
   kate
-  kde-partitionmanager
-  plasma-systemmonitor
   konsole
-  kcalc
-  spectacle
-  icoutils
-  kf6-kimageformats
-  ksshaskpass
-  qt6-qtimageformats
-  rakuos-release-kde
-  rakuos-software-qt
+  plasma-systemmonitor
 EOF
 rum remove -y 'selinux-policy*' 'policycoreutils-gui'
 rum install -y libselinux

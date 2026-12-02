@@ -9,7 +9,7 @@ rum config-manager --default --set-disabled 'rpmfusion-*'
 
 # Write the DE identifier so rakuos-overlay-mount can detect a DE change at
 # boot and trigger a soft reset to rebuild the overlay from packages.list.
-echo "kde" > /usr/share/rakuos/de-name
+echo "origami" > /usr/share/rakuos/de-name
 
 
 # System accounts this image's package installs created go to nss-altfiles
