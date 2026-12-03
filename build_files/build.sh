@@ -107,4 +107,3 @@ rum install -y --no-recommends \
 # off (both are display-manager.service).
 systemctl disable greetd.service 2>/dev/null || true
 systemctl enable origami-greeter.service
-systemctl set-default graphical.target
