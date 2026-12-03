@@ -1,0 +1,7 @@
+# RakuOS's defaults for the Origami shell's desktop. The user's own
+# ~/.config/origami/shell/desktop.toml goes over this file key by key.
+
+[wallpaper]
+# The RakuOS 45 wallpaper.
+path = "/usr/share/backgrounds/rakuos/RakuOS-Chojiro.jpg"
+mode = "fill"

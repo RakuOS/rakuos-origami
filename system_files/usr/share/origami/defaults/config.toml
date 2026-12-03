@@ -1,0 +1,7 @@
+# RakuOS's defaults for the Origami compositor. The user's own
+# ~/.config/origami/config.toml goes over this file key by key (tables
+# merge; lists, like [[output]], are replaced), and the settings app only
+# writes there. Check with: origami-compositor --check-config
+
+[cursor]
+theme = "Bibata-Modern-Ice"

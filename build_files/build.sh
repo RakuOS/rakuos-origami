@@ -99,6 +99,15 @@ rum install -y --no-recommends \
 [ -x /usr/bin/origami-greeter-session ] || { echo "ERROR: origami-greeter-session is not in /usr/bin"; exit 1; }
 [ -f /usr/lib/systemd/system/origami-greeter.service ] || { echo "ERROR: origami-greeter.service is missing"; exit 1; }
 [ -f /etc/greetd/origami-greeter.toml ] || { echo "ERROR: /etc/greetd/origami-greeter.toml is missing"; exit 1; }
+# RakuOS's Origami defaults (/usr/share/origami/defaults, under each user's
+# ~/.config/origami) name a wallpaper, themes and fonts: they must exist.
+for f in /usr/share/backgrounds/rakuos/RakuOS-Chojiro.jpg /usr/share/icons/Colloid-Dark/index.theme /usr/share/icons/Bibata-Modern-Ice/index.theme /usr/share/origami-shell/layouts/redmond-classic.toml; do
+    [ -f "$f" ] || { echo "ERROR: $f (named in /usr/share/origami/defaults) is missing"; exit 1; }
+done
+for font in "Inter" "Maple Mono NF"; do
+    fc-list : family | grep -qxF "$font" || fc-list : family | tr ',' '\n' | grep -qxF "$font" || { echo "ERROR: the font $font (named in /usr/share/origami/defaults/appearance.conf) is missing"; exit 1; }
+done
+origami-compositor --check-config >/dev/null || { echo "ERROR: /usr/share/origami/defaults/config.toml does not check"; exit 1; }
 
 ## Enable Services
 # The login screen: origami-greeter ships its own greetd configuration and
