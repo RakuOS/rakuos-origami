@@ -9,8 +9,9 @@ The package list is the one `rakuos setup-origami` installs on an existing
 RakuOS system (rakuos-core's `data/scripts/setup-origami`); keep
 `build_files/build.sh` in step with it.
 
-- `build_files/build.sh` installs the packages and points greetd at the Origami
-  login screen (`system_files/etc/greetd/config.toml`).
+- `build_files/build.sh` installs the packages and enables the Origami login
+  screen (`origami-greeter.service`, which runs greetd with the greeter's own
+  `/etc/greetd/origami-greeter.toml`).
 - It uses the Qt versions of RakuOS System, the Software Center and the Welcome
   app and the `rakuos-release-origami` identity (needs rakuos-release with the
   `origami` subpackages).

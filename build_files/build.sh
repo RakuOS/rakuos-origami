@@ -97,15 +97,14 @@ rum install -y --no-recommends \
 [ -x /usr/bin/origami-compositor ] || { echo "ERROR: origami-compositor is not in /usr/bin"; exit 1; }
 [ -f /usr/share/wayland-sessions/origami.desktop ] || { echo "ERROR: the Origami session file is missing (/usr/share/wayland-sessions/origami.desktop)"; exit 1; }
 [ -x /usr/bin/origami-greeter-session ] || { echo "ERROR: origami-greeter-session is not in /usr/bin"; exit 1; }
-[ -f /usr/share/origami-greeter/greetd.toml ] || { echo "ERROR: /usr/share/origami-greeter/greetd.toml is missing"; exit 1; }
-
-## Login screen
-# The greeter package leaves greetd's configuration alone (a user may have a
-# display manager of their own), so the image points greetd at the greeter:
-# the file the package ships for that, as /etc/greetd/config.toml. (The same
-# file is also in system_files; this makes sure it is the package's own.)
-install -Dm644 /usr/share/origami-greeter/greetd.toml /etc/greetd/config.toml
+[ -f /usr/lib/systemd/system/origami-greeter.service ] || { echo "ERROR: origami-greeter.service is missing"; exit 1; }
+[ -f /etc/greetd/origami-greeter.toml ] || { echo "ERROR: /etc/greetd/origami-greeter.toml is missing"; exit 1; }
 
 ## Enable Services
-systemctl enable greetd.service
+# The login screen: origami-greeter ships its own greetd configuration and
+# service (greetd --config /etc/greetd/origami-greeter.toml), like
+# cosmic-greeter, so only that service is enabled; plain greetd.service stays
+# off (both are display-manager.service).
+systemctl disable greetd.service 2>/dev/null || true
+systemctl enable origami-greeter.service
 systemctl set-default graphical.target
