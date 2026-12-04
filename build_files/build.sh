@@ -108,8 +108,11 @@ rum install -y --no-recommends \
 for f in /usr/share/backgrounds/rakuos/RakuOS-Chojiro.jpg /usr/share/icons/Colloid-Dark/index.theme /usr/share/icons/Bibata-Modern-Ice/index.theme /usr/share/origami-shell/layouts/redmond-classic.toml; do
     [ -f "$f" ] || { echo "ERROR: $f (named in /usr/share/origami/defaults) is missing"; exit 1; }
 done
+# The family list is read once: under pipefail, `fc-list | grep -q` fails when
+# grep finds the name early and fc-list dies of SIGPIPE.
+families=$(fc-list : family | tr ',' '\n')
 for font in "Inter" "Maple Mono NF"; do
-    fc-list : family | grep -qxF "$font" || fc-list : family | tr ',' '\n' | grep -qxF "$font" || { echo "ERROR: the font $font (named in /usr/share/origami/defaults/appearance.conf) is missing"; exit 1; }
+    grep -qxF "$font" <<<"$families" || { echo "ERROR: the font $font (named in /usr/share/origami/defaults/appearance.conf) is missing"; exit 1; }
 done
 origami-compositor --check-config >/dev/null || { echo "ERROR: /usr/share/origami/defaults/config.toml does not check"; exit 1; }
 
