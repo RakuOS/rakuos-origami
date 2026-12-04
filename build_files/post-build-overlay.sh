@@ -131,7 +131,6 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   rakuos-software-qt
   rakuos-release-origami
   ark
-  dolphin
   koko
   okular
   kate

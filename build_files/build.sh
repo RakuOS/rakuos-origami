@@ -45,8 +45,8 @@ rum config-manager --default --set-enabled $(cat /usr/share/rakuos/rpmfusion-def
 # Origami: origami-session pulls in origami-compositor, the portals and the
 # session files; origami-shell is the shell (Quickshell runs it); origami-qt and
 # origami-qt5 give Qt 6 and Qt 5 apps their look; origami-settings is the
-# settings app; origami-files is the file manager (Files; shipped next to
-# Dolphin, which stays the default for folders until Files replaces it);
+# settings app; origami-files is the file manager (Files, the default for
+# folders; Dolphin is no longer shipped);
 # xdg-desktop-portal-origami does screen casting and screenshots;
 # origami-greeter is the login screen, a greetd greeter.
 rum install -y \
@@ -66,13 +66,12 @@ rum install -y \
   ${RAKUOS_WELCOME_PKG}
 
 # The KDE apps Origami ships until it has apps of its own (archives, terminal,
-# editor, files, documents, images and the system monitor). Without weak
+# editor, documents, images and the system monitor). Without weak
 # dependencies, which would pull in more of Plasma; the same as setup-origami.
 rum install -y --no-recommends \
   ark \
   konsole \
   kate \
-  dolphin \
   okular \
   koko \
   plasma-systemmonitor \
@@ -82,11 +81,11 @@ rum install -y --no-recommends \
 # - kf6-qqc2-desktop-style: the org.kde.desktop Qt Quick style that Kirigami
 #   apps use on Origami (origami-settings points KDE apps at it); without it
 #   Koko fails with 'module "org.kde.desktop" is not installed'.
-# - kio-extras: Dolphin's thumbnailers (images and more) and KIO workers
-#   (smb, sftp, ...); kdegraphics-thumbnailers: PDF, PostScript and RAW
-#   previews; ffmpegthumbs: video previews.
+# - kio-extras: KDE's thumbnailers (images and more) and KIO workers
+#   (smb, sftp, ...) for the KDE apps; kdegraphics-thumbnailers: PDF,
+#   PostScript and RAW previews; ffmpegthumbs: video previews.
 # - kf6-kimageformats, qt6-qtimageformats: AVIF, HEIF, JXL, WebP, TIFF, PSD
-#   and more for Koko, Dolphin's previews and every Qt app.
+#   and more for Koko, Files and every Qt app.
 rum install -y --no-recommends \
   kf6-qqc2-desktop-style \
   kio-extras \
