@@ -122,6 +122,7 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   origami-qt
   origami-qt5
   origami-settings
+  origami-files
   xdg-desktop-portal-origami
   origami-greeter
   greetd

@@ -1,0 +1,5 @@
+# Origami's defaults (XDG_CURRENT_DESKTOP=Origami). Files (origami-files) ships
+# next to Dolphin; Dolphin opens folders until Files replaces it. Users change
+# this in Settings > Default Apps (~/.config/mimeapps.list wins).
+[Default Applications]
+inode/directory=org.kde.dolphin.desktop;

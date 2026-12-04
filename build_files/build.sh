@@ -45,7 +45,9 @@ rum config-manager --default --set-enabled $(cat /usr/share/rakuos/rpmfusion-def
 # Origami: origami-session pulls in origami-compositor, the portals and the
 # session files; origami-shell is the shell (Quickshell runs it); origami-qt and
 # origami-qt5 give Qt 6 and Qt 5 apps their look; origami-settings is the
-# settings app; xdg-desktop-portal-origami does screen casting and screenshots;
+# settings app; origami-files is the file manager (Files; shipped next to
+# Dolphin, which stays the default for folders until Files replaces it);
+# xdg-desktop-portal-origami does screen casting and screenshots;
 # origami-greeter is the login screen, a greetd greeter.
 rum install -y \
   origami-session \
@@ -54,6 +56,7 @@ rum install -y \
   origami-qt \
   origami-qt5 \
   origami-settings \
+  origami-files \
   xdg-desktop-portal-origami \
   origami-greeter \
   greetd \
@@ -99,6 +102,7 @@ rum install -y --no-recommends \
 [ -x /usr/bin/origami-greeter-session ] || { echo "ERROR: origami-greeter-session is not in /usr/bin"; exit 1; }
 [ -f /usr/lib/systemd/system/origami-greeter.service ] || { echo "ERROR: origami-greeter.service is missing"; exit 1; }
 [ -f /etc/greetd/origami-greeter.toml ] || { echo "ERROR: /etc/greetd/origami-greeter.toml is missing"; exit 1; }
+[ -x /usr/bin/origami-files ] || { echo "ERROR: origami-files is not in /usr/bin"; exit 1; }
 # RakuOS's Origami defaults (/usr/share/origami/defaults, under each user's
 # ~/.config/origami) name a wallpaper, themes and fonts: they must exist.
 for f in /usr/share/backgrounds/rakuos/RakuOS-Chojiro.jpg /usr/share/icons/Colloid-Dark/index.theme /usr/share/icons/Bibata-Modern-Ice/index.theme /usr/share/origami-shell/layouts/redmond-classic.toml; do
