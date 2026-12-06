@@ -69,12 +69,11 @@ rum install -y \
   ${RAKUOS_SYSTEM_PKG} \
   ${RAKUOS_WELCOME_PKG}
 
-# The KDE apps Origami ships until it has apps of its own (archives, terminal,
+# The KDE apps Origami ships until it has apps of its own (archives,
 # editor, documents, images and the system monitor). Without weak
 # dependencies, which would pull in more of Plasma; the same as setup-origami.
 rum install -y --no-recommends \
   ark \
-  konsole \
   kate \
   okular \
   koko \

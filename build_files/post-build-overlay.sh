@@ -135,7 +135,6 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   koko
   okular
   kate
-  konsole
   plasma-systemmonitor
   kf6-qqc2-desktop-style
   kio-extras
