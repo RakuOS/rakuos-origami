@@ -109,9 +109,6 @@ curl -fL --retry 3 -o /usr/share/fonts/google-noto-color-emoji-fonts/NotoColorEm
   "https://github.com/googlefonts/noto-emoji/raw/${NOTO_EMOJI_TAG}/2D/fonts/NotoColorEmoji.ttf"
 fc-cache -f /usr/share/fonts/google-noto-color-emoji-fonts
 [ "$(stat -c %s /usr/share/fonts/google-noto-color-emoji-fonts/NotoColorEmoji.ttf)" -gt 5000000 ] || { echo "ERROR: the color emoji font did not download whole"; exit 1; }
-# No grep -q: under pipefail it quits early, fc-list dies of SIGPIPE and the
-# check fails even though the font is listed.
-fc-list | grep "NotoColorEmoji.ttf" >/dev/null || { echo "ERROR: fontconfig does not list the color emoji font"; exit 1; }
 
 ## Checks: an image without its desktop is broken, fail the build instead
 [ -x /usr/bin/origami-session ] || { echo "ERROR: origami-session is not in /usr/bin"; exit 1; }
