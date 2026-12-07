@@ -97,6 +97,20 @@ rum install -y --no-recommends \
   kf6-kimageformats \
   qt6-qtimageformats
 
+## Color emoji: Fedora's package only ships the COLRv1 (vector) font, and
+## programs that cannot draw COLRv1 fall back to the black-and-white Noto
+## Emoji. Google's bitmap font works in every toolkit (the COSMIC image does
+## the same). Pinned to a noto-emoji release so builds do not change under us;
+## raise the tag when a new release is wanted.
+NOTO_EMOJI_TAG=v2026-09-24-unicode18_0
+rum remove -y google-noto-color-emoji-fonts
+mkdir -p /usr/share/fonts/google-noto-color-emoji-fonts
+curl -fL --retry 3 -o /usr/share/fonts/google-noto-color-emoji-fonts/NotoColorEmoji.ttf \
+  "https://github.com/googlefonts/noto-emoji/raw/${NOTO_EMOJI_TAG}/2D/fonts/NotoColorEmoji.ttf"
+fc-cache -f /usr/share/fonts/google-noto-color-emoji-fonts
+[ "$(stat -c %s /usr/share/fonts/google-noto-color-emoji-fonts/NotoColorEmoji.ttf)" -gt 5000000 ] || { echo "ERROR: the color emoji font did not download whole"; exit 1; }
+fc-list | grep -q "NotoColorEmoji.ttf" || { echo "ERROR: fontconfig does not list the color emoji font"; exit 1; }
+
 ## Checks: an image without its desktop is broken, fail the build instead
 [ -x /usr/bin/origami-session ] || { echo "ERROR: origami-session is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-compositor ] || { echo "ERROR: origami-compositor is not in /usr/bin"; exit 1; }

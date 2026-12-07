@@ -14,6 +14,10 @@ RakuOS system (rakuos-core's `data/scripts/setup-origami`); keep
 - `build_files/build.sh` installs the packages and enables the Origami login
   screen (`origami-greeter.service`, which runs greetd with the greeter's own
   `/etc/greetd/origami-greeter.toml`).
+- Color emoji: Fedora's COLRv1 font is replaced by Google's bitmap
+  `NotoColorEmoji.ttf`, pinned to a noto-emoji release tag (`NOTO_EMOJI_TAG` in
+  `build.sh`), so programs that cannot draw COLRv1 still show color emoji.
+  The COSMIC image does the same.
 - It uses the Qt versions of RakuOS System, the Software Center and the Welcome
   app and the `rakuos-release-origami` identity (needs rakuos-release with the
   `origami` subpackages).
