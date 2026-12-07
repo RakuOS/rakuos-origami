@@ -124,6 +124,7 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   origami-settings
   origami-files
   origami-term
+  origami-monitor
   xdg-desktop-portal-origami
   origami-greeter
   greetd
@@ -135,7 +136,6 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   koko
   okular
   kate
-  plasma-systemmonitor
   kf6-qqc2-desktop-style
   kio-extras
   kdegraphics-thumbnailers

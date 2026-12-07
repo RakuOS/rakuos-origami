@@ -60,6 +60,7 @@ rum install -y \
   origami-settings \
   origami-files \
   origami-term \
+  origami-monitor \
   origami-gtk \
   xdg-desktop-portal-origami \
   origami-greeter \
@@ -70,14 +71,13 @@ rum install -y \
   ${RAKUOS_WELCOME_PKG}
 
 # The KDE apps Origami ships until it has apps of its own (archives,
-# editor, documents, images and the system monitor). Without weak
+# editor, documents and images; the system monitor is origami-monitor). Without weak
 # dependencies, which would pull in more of Plasma; the same as setup-origami.
 rum install -y --no-recommends \
   ark \
   kate \
   okular \
   koko \
-  plasma-systemmonitor \
   ffmpegthumbnailer
 
 # What those apps need but only recommend (so --no-recommends skips them):
@@ -119,6 +119,7 @@ fc-list | grep -q "NotoColorEmoji.ttf" || { echo "ERROR: fontconfig does not lis
 [ -f /usr/lib/systemd/system/origami-greeter.service ] || { echo "ERROR: origami-greeter.service is missing"; exit 1; }
 [ -f /etc/greetd/origami-greeter.toml ] || { echo "ERROR: /etc/greetd/origami-greeter.toml is missing"; exit 1; }
 [ -x /usr/bin/origami-files ] || { echo "ERROR: origami-files is not in /usr/bin"; exit 1; }
+[ -x /usr/bin/origami-monitor ] || { echo "ERROR: origami-monitor is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-term ] || { echo "ERROR: origami-term is not in /usr/bin"; exit 1; }
 [ -f /usr/lib64/gtk-3.0/modules/liborigami-gtk-module.so ] || { echo "ERROR: the origami-gtk module is missing (/usr/lib64/gtk-3.0/modules/liborigami-gtk-module.so)"; exit 1; }
 # RakuOS's Origami defaults (/usr/share/origami/defaults, under each user's
