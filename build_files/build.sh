@@ -88,14 +88,14 @@ rum install -y --no-recommends \
 # - kio-extras: KDE's thumbnailers (images and more) and KIO workers
 #   (smb, sftp, ...) for the KDE apps; kdegraphics-thumbnailers: PDF,
 #   PostScript and RAW previews; ffmpegthumbs: video previews.
-# - kf6-kimageformats, qt6-qtimageformats: AVIF, HEIF, JXL, WebP, TIFF, PSD
-#   and more for Photos, Files and every Qt app.
+# - origami-imageformats, qt6-qtimageformats: AVIF, HEIF, JXL, WebP and TIFF
+#   for Photos, Files and every Qt app.
 rum install -y --no-recommends \
   kf6-qqc2-desktop-style \
   kio-extras \
   kdegraphics-thumbnailers \
   ffmpegthumbs \
-  kf6-kimageformats \
+  origami-imageformats \
   qt6-qtimageformats
 
 ## Color emoji: Fedora's package only ships the COLRv1 (vector) font, and

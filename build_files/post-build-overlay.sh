@@ -140,7 +140,7 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   kio-extras
   kdegraphics-thumbnailers
   ffmpegthumbs
-  kf6-kimageformats
+  origami-imageformats
   qt6-qtimageformats
 EOF
 rum remove -y 'selinux-policy*' 'policycoreutils-gui'

@@ -17,7 +17,6 @@ image/heic=org.rakuos.OrigamiPhotos.desktop;
 image/jxl=org.rakuos.OrigamiPhotos.desktop;
 image/x-icon=org.rakuos.OrigamiPhotos.desktop;
 image/x-tga=org.rakuos.OrigamiPhotos.desktop;
-image/qoi=org.rakuos.OrigamiPhotos.desktop;
 application/zip=org.rakuos.OrigamiArchives.desktop;
 application/x-tar=org.rakuos.OrigamiArchives.desktop;
 application/x-compressed-tar=org.rakuos.OrigamiArchives.desktop;
