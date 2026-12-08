@@ -1,6 +1,6 @@
 # Origami's defaults (XDG_CURRENT_DESKTOP=Origami). Files (origami-files)
-# opens folders, Photos (origami-photos) pictures and Archives
-# (origami-archives) archives. Users change this in Settings > Default Apps
+# opens folders, Photos (origami-photos) pictures, Archives
+# (origami-archives) archives and Text Editor (origami-editor) text. Users change this in Settings > Default Apps
 # (~/.config/mimeapps.list wins).
 [Default Applications]
 inode/directory=org.rakuos.OrigamiFiles.desktop;
@@ -33,3 +33,28 @@ application/zstd=org.rakuos.OrigamiArchives.desktop;
 application/x-bzip=org.rakuos.OrigamiArchives.desktop;
 application/x-bzip2=org.rakuos.OrigamiArchives.desktop;
 application/x-cpio=org.rakuos.OrigamiArchives.desktop;
+text/plain=org.rakuos.OrigamiEditor.desktop;
+text/markdown=org.rakuos.OrigamiEditor.desktop;
+text/x-log=org.rakuos.OrigamiEditor.desktop;
+text/x-csrc=org.rakuos.OrigamiEditor.desktop;
+text/x-chdr=org.rakuos.OrigamiEditor.desktop;
+text/x-c++src=org.rakuos.OrigamiEditor.desktop;
+text/x-c++hdr=org.rakuos.OrigamiEditor.desktop;
+text/x-python=org.rakuos.OrigamiEditor.desktop;
+text/x-python3=org.rakuos.OrigamiEditor.desktop;
+text/rust=org.rakuos.OrigamiEditor.desktop;
+text/x-java=org.rakuos.OrigamiEditor.desktop;
+text/x-makefile=org.rakuos.OrigamiEditor.desktop;
+text/x-cmake=org.rakuos.OrigamiEditor.desktop;
+text/css=org.rakuos.OrigamiEditor.desktop;
+text/csv=org.rakuos.OrigamiEditor.desktop;
+text/xml=org.rakuos.OrigamiEditor.desktop;
+application/x-shellscript=org.rakuos.OrigamiEditor.desktop;
+application/json=org.rakuos.OrigamiEditor.desktop;
+application/xml=org.rakuos.OrigamiEditor.desktop;
+application/toml=org.rakuos.OrigamiEditor.desktop;
+application/yaml=org.rakuos.OrigamiEditor.desktop;
+application/x-yaml=org.rakuos.OrigamiEditor.desktop;
+application/javascript=org.rakuos.OrigamiEditor.desktop;
+application/x-desktop=org.rakuos.OrigamiEditor.desktop;
+application/x-zerosize=org.rakuos.OrigamiEditor.desktop;

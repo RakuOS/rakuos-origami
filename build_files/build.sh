@@ -63,6 +63,7 @@ rum install -y \
   origami-monitor \
   origami-photos \
   origami-archives \
+  origami-editor \
   origami-gtk \
   xdg-desktop-portal-origami \
   origami-greeter \
@@ -72,12 +73,11 @@ rum install -y \
   ${RAKUOS_SYSTEM_PKG} \
   ${RAKUOS_WELCOME_PKG}
 
-# The KDE apps Origami ships until it has apps of its own (editor and
-# documents; the system monitor is origami-monitor, pictures open in
-# origami-photos and archives in origami-archives). Without weak
-# dependencies, which would pull in more of Plasma; the same as setup-origami.
+# The KDE app Origami ships until it has one of its own for documents (text
+# opens in origami-editor, pictures in origami-photos and archives in
+# origami-archives). Without weak dependencies, which would pull in more of
+# Plasma; the same as setup-origami.
 rum install -y --no-recommends \
-  kate \
   okular \
   ffmpegthumbnailer
 
