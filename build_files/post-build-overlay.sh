@@ -126,6 +126,7 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   origami-term
   origami-monitor
   origami-photos
+  origami-archives
   xdg-desktop-portal-origami
   origami-greeter
   greetd
@@ -133,7 +134,6 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   rakuos-welcome-qt
   rakuos-software-qt
   rakuos-release-origami
-  ark
   okular
   kate
   kf6-qqc2-desktop-style

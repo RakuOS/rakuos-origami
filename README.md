@@ -3,9 +3,9 @@
 This repo holds and builds the Origami RakuOS Atomic cloud native images: the
 Origami desktop (compositor, shell, Qt style, settings app, portal and its own
 login screen on greetd) with the KDE apps Origami ships until it has apps of its
-own (Ark, Kate, Okular and Koko). Its file manager, terminal and system monitor
-are Origami's own: Files (origami-files), Terminal (origami-term) and System
-Monitor (origami-monitor). GTK 3 apps' menu bars go to
+own (Kate and Okular). The rest are Origami's own: Files (origami-files),
+Terminal (origami-term), System Monitor (origami-monitor), Photos
+(origami-photos) and Archives (origami-archives). GTK 3 apps' menu bars go to
 Origami's global menu through origami-gtk.
 
 The package list is the one `rakuos setup-origami` installs on an existing

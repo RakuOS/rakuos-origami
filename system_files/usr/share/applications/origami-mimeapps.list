@@ -1,6 +1,7 @@
 # Origami's defaults (XDG_CURRENT_DESKTOP=Origami). Files (origami-files)
-# opens folders and Photos (origami-photos) opens pictures. Users change
-# this in Settings > Default Apps (~/.config/mimeapps.list wins).
+# opens folders, Photos (origami-photos) pictures and Archives
+# (origami-archives) archives. Users change this in Settings > Default Apps
+# (~/.config/mimeapps.list wins).
 [Default Applications]
 inode/directory=org.rakuos.OrigamiFiles.desktop;
 image/png=org.rakuos.OrigamiPhotos.desktop;
@@ -17,3 +18,19 @@ image/jxl=org.rakuos.OrigamiPhotos.desktop;
 image/x-icon=org.rakuos.OrigamiPhotos.desktop;
 image/x-tga=org.rakuos.OrigamiPhotos.desktop;
 image/qoi=org.rakuos.OrigamiPhotos.desktop;
+application/zip=org.rakuos.OrigamiArchives.desktop;
+application/x-tar=org.rakuos.OrigamiArchives.desktop;
+application/x-compressed-tar=org.rakuos.OrigamiArchives.desktop;
+application/x-bzip-compressed-tar=org.rakuos.OrigamiArchives.desktop;
+application/x-bzip2-compressed-tar=org.rakuos.OrigamiArchives.desktop;
+application/x-xz-compressed-tar=org.rakuos.OrigamiArchives.desktop;
+application/x-zstd-compressed-tar=org.rakuos.OrigamiArchives.desktop;
+application/x-7z-compressed=org.rakuos.OrigamiArchives.desktop;
+application/vnd.rar=org.rakuos.OrigamiArchives.desktop;
+application/x-rar=org.rakuos.OrigamiArchives.desktop;
+application/gzip=org.rakuos.OrigamiArchives.desktop;
+application/x-xz=org.rakuos.OrigamiArchives.desktop;
+application/zstd=org.rakuos.OrigamiArchives.desktop;
+application/x-bzip=org.rakuos.OrigamiArchives.desktop;
+application/x-bzip2=org.rakuos.OrigamiArchives.desktop;
+application/x-cpio=org.rakuos.OrigamiArchives.desktop;

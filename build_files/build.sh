@@ -62,6 +62,7 @@ rum install -y \
   origami-term \
   origami-monitor \
   origami-photos \
+  origami-archives \
   origami-gtk \
   xdg-desktop-portal-origami \
   origami-greeter \
@@ -71,12 +72,11 @@ rum install -y \
   ${RAKUOS_SYSTEM_PKG} \
   ${RAKUOS_WELCOME_PKG}
 
-# The KDE apps Origami ships until it has apps of its own (archives,
-# editor and documents; the system monitor is origami-monitor and pictures
-# open in origami-photos). Without weak
+# The KDE apps Origami ships until it has apps of its own (editor and
+# documents; the system monitor is origami-monitor, pictures open in
+# origami-photos and archives in origami-archives). Without weak
 # dependencies, which would pull in more of Plasma; the same as setup-origami.
 rum install -y --no-recommends \
-  ark \
   kate \
   okular \
   ffmpegthumbnailer
@@ -121,6 +121,7 @@ fc-cache -f /usr/share/fonts/google-noto-color-emoji-fonts
 [ -x /usr/bin/origami-files ] || { echo "ERROR: origami-files is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-monitor ] || { echo "ERROR: origami-monitor is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-photos ] || { echo "ERROR: origami-photos is not in /usr/bin"; exit 1; }
+[ -x /usr/bin/origami-archives ] || { echo "ERROR: origami-archives is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-term ] || { echo "ERROR: origami-term is not in /usr/bin"; exit 1; }
 [ -f /usr/lib64/gtk-3.0/modules/liborigami-gtk-module.so ] || { echo "ERROR: the origami-gtk module is missing (/usr/lib64/gtk-3.0/modules/liborigami-gtk-module.so)"; exit 1; }
 # RakuOS's Origami defaults (/usr/share/origami/defaults, under each user's
