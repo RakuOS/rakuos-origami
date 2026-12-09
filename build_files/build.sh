@@ -74,10 +74,11 @@ rum install -y \
   ${RAKUOS_SYSTEM_PKG} \
   ${RAKUOS_WELCOME_PKG}
 
-# Video thumbnails, and AVIF, HEIF, JXL, WebP and TIFF for Photos, Files and
+# Thumbnails of videos and the icons of Windows programs, and AVIF, HEIF, JXL, WebP and TIFF for Photos, Files and
 # every Qt app; the same as setup-origami.
 rum install -y --no-recommends \
   ffmpegthumbnailer \
+  python3-icoextract \
   origami-imageformats \
   qt6-qtimageformats
 

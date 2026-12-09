@@ -137,6 +137,7 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   rakuos-software-qt
   rakuos-release-origami
   origami-imageformats
+  python3-icoextract
   qt6-qtimageformats
 EOF
 rum remove -y 'selinux-policy*' 'policycoreutils-gui'
