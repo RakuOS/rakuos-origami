@@ -3,8 +3,8 @@
 set -ouex pipefail
 
 # The Origami desktop image: Origami (its compositor, shell, Qt style,
-# settings app and portal, and its own login screen on greetd) and the KDE
-# apps Origami ships until it has apps of its own. The package list is the one
+# settings app and portal, its own apps, and its own login screen on greetd).
+# The package list is the one
 # `rakuos setup-origami` installs on an existing RakuOS system (rakuos-core's
 # data/scripts/setup-origami); keep the two in step.
 
@@ -64,6 +64,7 @@ rum install -y \
   origami-photos \
   origami-archives \
   origami-editor \
+  origami-viewer \
   origami-gtk \
   xdg-desktop-portal-origami \
   origami-greeter \
@@ -73,28 +74,10 @@ rum install -y \
   ${RAKUOS_SYSTEM_PKG} \
   ${RAKUOS_WELCOME_PKG}
 
-# The KDE app Origami ships until it has one of its own for documents (text
-# opens in origami-editor, pictures in origami-photos and archives in
-# origami-archives). Without weak dependencies, which would pull in more of
-# Plasma; the same as setup-origami.
+# Video thumbnails, and AVIF, HEIF, JXL, WebP and TIFF for Photos, Files and
+# every Qt app; the same as setup-origami.
 rum install -y --no-recommends \
-  okular \
-  ffmpegthumbnailer
-
-# What those apps need but only recommend (so --no-recommends skips them):
-# - kf6-qqc2-desktop-style: the org.kde.desktop Qt Quick style that Kirigami
-#   apps use on Origami (origami-settings points KDE apps at it); without it
-#   they fail with 'module "org.kde.desktop" is not installed'.
-# - kio-extras: KDE's thumbnailers (images and more) and KIO workers
-#   (smb, sftp, ...) for the KDE apps; kdegraphics-thumbnailers: PDF,
-#   PostScript and RAW previews; ffmpegthumbs: video previews.
-# - origami-imageformats, qt6-qtimageformats: AVIF, HEIF, JXL, WebP and TIFF
-#   for Photos, Files and every Qt app.
-rum install -y --no-recommends \
-  kf6-qqc2-desktop-style \
-  kio-extras \
-  kdegraphics-thumbnailers \
-  ffmpegthumbs \
+  ffmpegthumbnailer \
   origami-imageformats \
   qt6-qtimageformats
 
@@ -121,6 +104,7 @@ fc-cache -f /usr/share/fonts/google-noto-color-emoji-fonts
 [ -x /usr/bin/origami-files ] || { echo "ERROR: origami-files is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-monitor ] || { echo "ERROR: origami-monitor is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-photos ] || { echo "ERROR: origami-photos is not in /usr/bin"; exit 1; }
+[ -x /usr/bin/origami-viewer ] || { echo "ERROR: origami-viewer is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-archives ] || { echo "ERROR: origami-archives is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-term ] || { echo "ERROR: origami-term is not in /usr/bin"; exit 1; }
 [ -f /usr/lib64/gtk-3.0/modules/liborigami-gtk-module.so ] || { echo "ERROR: the origami-gtk module is missing (/usr/lib64/gtk-3.0/modules/liborigami-gtk-module.so)"; exit 1; }

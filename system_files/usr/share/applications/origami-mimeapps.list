@@ -1,6 +1,7 @@
 # Origami's defaults (XDG_CURRENT_DESKTOP=Origami). Files (origami-files)
 # opens folders, Photos (origami-photos) pictures, Archives
-# (origami-archives) archives and Text Editor (origami-editor) text. Users change this in Settings > Default Apps
+# (origami-archives) archives, Text Editor (origami-editor) text and Document
+# Viewer (origami-viewer) documents. Users change this in Settings > Default Apps
 # (~/.config/mimeapps.list wins).
 [Default Applications]
 inode/directory=org.rakuos.OrigamiFiles.desktop;
@@ -58,3 +59,17 @@ application/x-yaml=org.rakuos.OrigamiEditor.desktop;
 application/javascript=org.rakuos.OrigamiEditor.desktop;
 application/x-desktop=org.rakuos.OrigamiEditor.desktop;
 application/x-zerosize=org.rakuos.OrigamiEditor.desktop;
+application/pdf=org.rakuos.OrigamiViewer.desktop;
+application/x-pdf=org.rakuos.OrigamiViewer.desktop;
+application/epub+zip=org.rakuos.OrigamiViewer.desktop;
+application/vnd.comicbook+zip=org.rakuos.OrigamiViewer.desktop;
+application/vnd.comicbook-rar=org.rakuos.OrigamiViewer.desktop;
+application/x-cbz=org.rakuos.OrigamiViewer.desktop;
+application/x-cbr=org.rakuos.OrigamiViewer.desktop;
+application/x-cb7=org.rakuos.OrigamiViewer.desktop;
+application/x-cbt=org.rakuos.OrigamiViewer.desktop;
+image/vnd.djvu=org.rakuos.OrigamiViewer.desktop;
+image/vnd.djvu+multipage=org.rakuos.OrigamiViewer.desktop;
+image/x-djvu=org.rakuos.OrigamiViewer.desktop;
+application/postscript=org.rakuos.OrigamiViewer.desktop;
+image/x-eps=org.rakuos.OrigamiViewer.desktop;

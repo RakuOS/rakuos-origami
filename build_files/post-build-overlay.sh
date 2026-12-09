@@ -128,6 +128,7 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   origami-photos
   origami-archives
   origami-editor
+  origami-viewer
   xdg-desktop-portal-origami
   origami-greeter
   greetd
@@ -135,11 +136,6 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   rakuos-welcome-qt
   rakuos-software-qt
   rakuos-release-origami
-  okular
-  kf6-qqc2-desktop-style
-  kio-extras
-  kdegraphics-thumbnailers
-  ffmpegthumbs
   origami-imageformats
   qt6-qtimageformats
 EOF
