@@ -80,7 +80,8 @@ rum install -y --no-recommends \
   ffmpegthumbnailer \
   python3-icoextract \
   origami-imageformats \
-  qt6-qtimageformats
+  qt6-qtimageformats \
+  qt6-qtquick3d
 
 ## Color emoji: Fedora's package only ships the COLRv1 (vector) font, and
 ## programs that cannot draw COLRv1 fall back to the black-and-white Noto

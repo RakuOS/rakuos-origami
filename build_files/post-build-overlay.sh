@@ -139,6 +139,7 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   origami-imageformats
   python3-icoextract
   qt6-qtimageformats
+  qt6-qtquick3d
 EOF
 rum remove -y 'selinux-policy*' 'policycoreutils-gui'
 rum install -y libselinux
