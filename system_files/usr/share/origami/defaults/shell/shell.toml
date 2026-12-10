@@ -1,0 +1,3 @@
+# RakuOS's default panel layout for the Origami shell. The user's own
+# ~/.config/origami/shell/shell.toml goes over it.
+layout = "redmond-classic"

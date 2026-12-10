@@ -122,6 +122,13 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   origami-qt
   origami-qt5
   origami-settings
+  origami-files
+  origami-term
+  origami-monitor
+  origami-photos
+  origami-archives
+  origami-editor
+  origami-viewer
   xdg-desktop-portal-origami
   origami-greeter
   greetd
@@ -129,13 +136,10 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   rakuos-welcome-qt
   rakuos-software-qt
   rakuos-release-origami
-  ark
-  dolphin
-  koko
-  okular
-  kate
-  konsole
-  plasma-systemmonitor
+  origami-imageformats
+  python3-icoextract
+  qt6-qtimageformats
+  qt6-qtquick3d
 EOF
 rum remove -y 'selinux-policy*' 'policycoreutils-gui'
 rum install -y libselinux
