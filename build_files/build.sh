@@ -50,7 +50,9 @@ rum config-manager --default --set-enabled $(cat /usr/share/rakuos/rpmfusion-def
 # with container tabs); origami-gtk puts the menu bars of
 # GTK 3 apps into the global menu (the session loads it through GTK_MODULES);
 # xdg-desktop-portal-origami does screen casting and screenshots;
-# origami-greeter is the login screen, a greetd greeter.
+# origami-greeter is the login screen, a greetd greeter. tuned-ppd gives
+# tuned the power profiles API that the Power settings and the battery popup
+# switch the power mode with (tuned and tuned-ppd are enabled by the presets).
 rum install -y \
   origami-session \
   origami-compositor \
@@ -69,6 +71,7 @@ rum install -y \
   xdg-desktop-portal-origami \
   origami-greeter \
   greetd \
+  tuned-ppd \
   ${RAKUOS_RELEASE_PKG} \
   ${RAKUOS_SOFTWARE_PKG} \
   ${RAKUOS_SYSTEM_PKG} \

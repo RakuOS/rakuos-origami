@@ -132,6 +132,7 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   xdg-desktop-portal-origami
   origami-greeter
   greetd
+  tuned-ppd
   quickshell
   rakuos-welcome-qt
   rakuos-software-qt
