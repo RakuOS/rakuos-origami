@@ -67,6 +67,7 @@ rum install -y \
   origami-archives \
   origami-editor \
   origami-viewer \
+  origami-disks \
   origami-gtk \
   xdg-desktop-portal-origami \
   origami-greeter \
@@ -110,6 +111,8 @@ fc-cache -f /usr/share/fonts/google-noto-color-emoji-fonts
 [ -x /usr/bin/origami-monitor ] || { echo "ERROR: origami-monitor is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-photos ] || { echo "ERROR: origami-photos is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-viewer ] || { echo "ERROR: origami-viewer is not in /usr/bin"; exit 1; }
+[ -x /usr/bin/origami-disks ] || { echo "ERROR: origami-disks is not in /usr/bin"; exit 1; }
+[ -x /usr/libexec/origami-disks/origami-disks-helper ] || { echo "ERROR: the origami-disks helper is missing"; exit 1; }
 [ -x /usr/bin/origami-archives ] || { echo "ERROR: origami-archives is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-term ] || { echo "ERROR: origami-term is not in /usr/bin"; exit 1; }
 [ -f /usr/lib64/gtk-3.0/modules/liborigami-gtk-module.so ] || { echo "ERROR: the origami-gtk module is missing (/usr/lib64/gtk-3.0/modules/liborigami-gtk-module.so)"; exit 1; }
