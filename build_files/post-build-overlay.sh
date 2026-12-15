@@ -129,6 +129,7 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   origami-archives
   origami-editor
   origami-viewer
+  origami-disks
   xdg-desktop-portal-origami
   origami-greeter
   greetd
