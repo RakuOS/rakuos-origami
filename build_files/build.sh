@@ -66,6 +66,10 @@ rum install -y \
   origami-photos \
   origami-archives \
   origami-editor \
+  origami-clock \
+  origami-calculator \
+  origami-emoji \
+  origami-charmap \
   origami-viewer \
   origami-disks \
   origami-gtk \
