@@ -122,7 +122,7 @@ fc-cache -f /usr/share/fonts/google-noto-color-emoji-fonts
 [ -f /usr/lib64/gtk-3.0/modules/liborigami-gtk-module.so ] || { echo "ERROR: the origami-gtk module is missing (/usr/lib64/gtk-3.0/modules/liborigami-gtk-module.so)"; exit 1; }
 # RakuOS's Origami defaults (/usr/share/origami/defaults, under each user's
 # ~/.config/origami) name a wallpaper, themes and fonts: they must exist.
-for f in /usr/share/backgrounds/rakuos/RakuOS-Chojiro.jpg /usr/share/icons/Colloid-Dark/index.theme /usr/share/icons/Bibata-Modern-Ice/index.theme /usr/share/origami-shell/layouts/redmond-classic.toml; do
+for f in /usr/share/backgrounds/rakuos/RakuOS-Chojiro.jpg /usr/share/icons/Colloid-Dark/index.theme /usr/share/icons/Bibata-Modern-Ice/index.theme /usr/share/origami/themes/redmond-classic/layout.toml; do
     [ -f "$f" ] || { echo "ERROR: $f (named in /usr/share/origami/defaults) is missing"; exit 1; }
 done
 # The family list is read once: under pipefail, `fc-list | grep -q` fails when
