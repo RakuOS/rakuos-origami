@@ -43,7 +43,7 @@ rum config-manager --default --set-enabled $(cat /usr/share/rakuos/rpmfusion-def
 
 ## Install packages
 # Origami: origami-session pulls in origami-compositor, the portals and the
-# session files; origami-shell is the shell (Quickshell runs it); origami-qt and
+# session files; origami-shell is the shell (origami-shell-host runs it); origami-qt and
 # origami-qt5 give Qt 6 and Qt 5 apps their look; origami-settings is the
 # settings app; origami-files is the file manager (Files, the default for
 # folders; Dolphin is no longer shipped); origami-term is the terminal (Terminal,
