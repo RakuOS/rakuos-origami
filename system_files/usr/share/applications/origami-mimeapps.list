@@ -1,6 +1,6 @@
 # Origami's defaults (XDG_CURRENT_DESKTOP=Origami). Files (origami-files)
 # opens folders, Photos (origami-photos) pictures, Archives
-# (origami-archives) archives, Text Editor (origami-editor) text and Document
+# (origami-archives) archives, Music (origami-music) audio, Text Editor (origami-editor) text and Document
 # Viewer (origami-viewer) documents. Users change this in Settings > Default Apps
 # (~/.config/mimeapps.list wins).
 [Default Applications]
@@ -18,6 +18,22 @@ image/heic=org.rakuos.OrigamiPhotos.desktop;
 image/jxl=org.rakuos.OrigamiPhotos.desktop;
 image/x-icon=org.rakuos.OrigamiPhotos.desktop;
 image/x-tga=org.rakuos.OrigamiPhotos.desktop;
+audio/mpeg=org.rakuos.OrigamiMusic.desktop;
+audio/mp3=org.rakuos.OrigamiMusic.desktop;
+audio/flac=org.rakuos.OrigamiMusic.desktop;
+audio/x-flac=org.rakuos.OrigamiMusic.desktop;
+audio/ogg=org.rakuos.OrigamiMusic.desktop;
+audio/x-vorbis+ogg=org.rakuos.OrigamiMusic.desktop;
+audio/x-opus+ogg=org.rakuos.OrigamiMusic.desktop;
+audio/opus=org.rakuos.OrigamiMusic.desktop;
+audio/x-wav=org.rakuos.OrigamiMusic.desktop;
+audio/vnd.wave=org.rakuos.OrigamiMusic.desktop;
+audio/mp4=org.rakuos.OrigamiMusic.desktop;
+audio/x-m4a=org.rakuos.OrigamiMusic.desktop;
+audio/aac=org.rakuos.OrigamiMusic.desktop;
+audio/x-wavpack=org.rakuos.OrigamiMusic.desktop;
+audio/x-ape=org.rakuos.OrigamiMusic.desktop;
+audio/x-aiff=org.rakuos.OrigamiMusic.desktop;
 application/zip=org.rakuos.OrigamiArchives.desktop;
 application/x-tar=org.rakuos.OrigamiArchives.desktop;
 application/x-compressed-tar=org.rakuos.OrigamiArchives.desktop;
