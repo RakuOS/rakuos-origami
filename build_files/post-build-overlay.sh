@@ -126,6 +126,7 @@ cat >> /usr/share/rakuos/protected-packages.txt << 'EOF'
   origami-term
   origami-monitor
   origami-photos
+  origami-music
   origami-archives
   origami-editor
   origami-viewer
