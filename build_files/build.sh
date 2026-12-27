@@ -16,16 +16,10 @@ if [ "${RAKUOS_STAGING:-0}" = "1" ]; then
     RAKUOS_RELEASE_PKG="rakuos-release-origami-staging"
 fi
 
-# Same for RakuOS System: staging images install its -staging build (from
-# rakuos-system's staging branch), which provides the stable name. Origami is
-# not Plasma, so the Qt versions of RakuOS System, the Software Center and the
-# Welcome app are used (the Kirigami ones are for Plasma).
-RAKUOS_SYSTEM_PKG="rakuos-system-qt"
-if [ "${RAKUOS_STAGING:-0}" = "1" ]; then
-    RAKUOS_SYSTEM_PKG="rakuos-system-staging-qt"
-fi
-
-# And for the Software Center and the Welcome app.
+# Same for the Software Center and the Welcome app: staging images install
+# their -staging builds. Origami is not Plasma, so the Qt versions are used
+# (the Kirigami ones are for Plasma). RakuOS System is not installed: its pages
+# are part of Origami Settings.
 RAKUOS_SOFTWARE_PKG="rakuos-software-qt"
 RAKUOS_WELCOME_PKG="rakuos-welcome-qt"
 if [ "${RAKUOS_STAGING:-0}" = "1" ]; then
@@ -80,7 +74,6 @@ rum install -y \
   tuned-ppd \
   ${RAKUOS_RELEASE_PKG} \
   ${RAKUOS_SOFTWARE_PKG} \
-  ${RAKUOS_SYSTEM_PKG} \
   ${RAKUOS_WELCOME_PKG}
 
 # Thumbnails of videos and the icons of Windows programs, and AVIF, HEIF, JXL, WebP and TIFF for Photos, Files and
