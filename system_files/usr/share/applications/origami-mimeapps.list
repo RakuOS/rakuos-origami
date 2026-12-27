@@ -1,6 +1,7 @@
 # Origami's defaults (XDG_CURRENT_DESKTOP=Origami). Files (origami-files)
 # opens folders, Photos (origami-photos) pictures, Archives
-# (origami-archives) archives, Music (origami-music) audio, Text Editor (origami-editor) text and Document
+# (origami-archives) archives, Music (origami-music) audio, Video
+# (origami-video) videos, Text Editor (origami-editor) text and Document
 # Viewer (origami-viewer) documents. Users change this in Settings > Default Apps
 # (~/.config/mimeapps.list wins).
 [Default Applications]
@@ -34,6 +35,18 @@ audio/aac=org.rakuos.OrigamiMusic.desktop;
 audio/x-wavpack=org.rakuos.OrigamiMusic.desktop;
 audio/x-ape=org.rakuos.OrigamiMusic.desktop;
 audio/x-aiff=org.rakuos.OrigamiMusic.desktop;
+video/mp4=org.rakuos.OrigamiVideo.desktop;
+video/x-matroska=org.rakuos.OrigamiVideo.desktop;
+video/webm=org.rakuos.OrigamiVideo.desktop;
+video/quicktime=org.rakuos.OrigamiVideo.desktop;
+video/x-msvideo=org.rakuos.OrigamiVideo.desktop;
+video/mpeg=org.rakuos.OrigamiVideo.desktop;
+video/ogg=org.rakuos.OrigamiVideo.desktop;
+video/x-flv=org.rakuos.OrigamiVideo.desktop;
+video/x-ms-wmv=org.rakuos.OrigamiVideo.desktop;
+video/3gpp=org.rakuos.OrigamiVideo.desktop;
+video/mp2t=org.rakuos.OrigamiVideo.desktop;
+video/x-m4v=org.rakuos.OrigamiVideo.desktop;
 application/zip=org.rakuos.OrigamiArchives.desktop;
 application/x-tar=org.rakuos.OrigamiArchives.desktop;
 application/x-compressed-tar=org.rakuos.OrigamiArchives.desktop;
