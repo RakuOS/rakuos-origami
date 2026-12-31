@@ -5,3 +5,7 @@
 
 [cursor]
 theme = "Bibata-Modern-Ice"
+
+# In percent; less is faster. For apps it is set in appearance.conf.
+[effects]
+animation_time = 150
