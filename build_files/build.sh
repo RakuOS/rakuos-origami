@@ -67,6 +67,7 @@ rum install -y \
   origami-emoji \
   origami-charmap \
   origami-colorpicker \
+  origami-connect \
   origami-viewer \
   origami-disks \
   origami-gtk \
