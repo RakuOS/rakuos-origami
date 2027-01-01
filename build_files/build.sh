@@ -62,6 +62,7 @@ rum install -y \
   origami-video \
   origami-archives \
   origami-editor \
+  origami-cal \
   origami-clock \
   origami-calculator \
   origami-emoji \
@@ -113,6 +114,7 @@ fc-cache -f /usr/share/fonts/google-noto-color-emoji-fonts
 [ -x /usr/bin/origami-photos ] || { echo "ERROR: origami-photos is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-music ] || { echo "ERROR: origami-music is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-video ] || { echo "ERROR: origami-video is not in /usr/bin"; exit 1; }
+[ -x /usr/bin/origami-cal ] || { echo "ERROR: origami-cal is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-viewer ] || { echo "ERROR: origami-viewer is not in /usr/bin"; exit 1; }
 [ -x /usr/bin/origami-disks ] || { echo "ERROR: origami-disks is not in /usr/bin"; exit 1; }
 [ -x /usr/libexec/origami-disks/origami-disks-helper ] || { echo "ERROR: the origami-disks helper is missing"; exit 1; }

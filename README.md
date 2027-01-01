@@ -5,6 +5,7 @@ Origami desktop (compositor, shell, Qt style, settings app, portal and its own
 login screen on greetd) and Origami's own apps: Files (origami-files),
 Terminal (origami-term), System Monitor (origami-monitor), Photos
 (origami-photos), Music (origami-music), Video (origami-video), Archives (origami-archives), Text Editor (origami-editor),
+Calendar (origami-cal),
 Document Viewer (origami-viewer) and Disks (origami-disks, the partition manager). GTK 3 apps' menu bars go to
 Origami's global menu through origami-gtk.
 
