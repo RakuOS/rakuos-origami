@@ -93,12 +93,14 @@ rum install -y --no-recommends \
 ## programs that cannot draw COLRv1 fall back to the black-and-white Noto
 ## Emoji. Google's bitmap font works in every toolkit (the COSMIC image does
 ## the same). Pinned to a noto-emoji release so builds do not change under us;
-## raise the tag when a new release is wanted.
-NOTO_EMOJI_TAG=v2026-09-24-unicode18_0
+## raise the tag when a new release is wanted, and look at the emoji picker then:
+## Qt 6.12 cannot open the font of v2026-09-24-unicode18_0, and every Qt program
+## shows black-and-white emoji with it.
+NOTO_EMOJI_TAG=v2.051
 rum remove -y google-noto-color-emoji-fonts
 mkdir -p /usr/share/fonts/google-noto-color-emoji-fonts
 curl -fL --retry 3 -o /usr/share/fonts/google-noto-color-emoji-fonts/NotoColorEmoji.ttf \
-  "https://github.com/googlefonts/noto-emoji/raw/${NOTO_EMOJI_TAG}/2D/fonts/NotoColorEmoji.ttf"
+  "https://github.com/googlefonts/noto-emoji/raw/${NOTO_EMOJI_TAG}/fonts/NotoColorEmoji.ttf"
 fc-cache -f /usr/share/fonts/google-noto-color-emoji-fonts
 [ "$(stat -c %s /usr/share/fonts/google-noto-color-emoji-fonts/NotoColorEmoji.ttf)" -gt 5000000 ] || { echo "ERROR: the color emoji font did not download whole"; exit 1; }
 
